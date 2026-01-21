@@ -55,7 +55,7 @@ if __name__ == "__main__":
 
     net = ActorCriticNet(action_size).to(device)
     net.load_state_dict(
-        torch.load("checkpoints/actor_critic_ep800.pth", map_location=device)
+        torch.load("checkpoints/actor_critic_ep600.pth", map_location=device)
     )
 
     net.eval()

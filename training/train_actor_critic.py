@@ -5,6 +5,8 @@ from env.chess_env import ChessEnv
 from agent.actor_critic_net import ActorCriticNet
 from agent.actor_critic_agent import ActorCriticAgent
 
+GAMMA = 0.99
+
 def train(num_episodes=1000):
     env = ChessEnv()
 
@@ -38,10 +40,13 @@ def train(num_episodes=1000):
         actor_loss = 0
         critic_loss = 0
 
-        for log_prob, value in zip(episode_log_probs, episode_values):
-            advantage = reward - value
+        for t, (log_prob, value) in enumerate(zip(episode_log_probs, episode_values)):
+            discounted_return = (GAMMA ** (T - t - 1)) * reward
+            advantage = discounted_return - value
+
             actor_loss += -log_prob * advantage.detach()
             critic_loss += advantage.pow(2)
+
 
         loss = actor_loss + critic_loss
 
